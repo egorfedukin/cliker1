@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<title>Brainrot Clicker</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Yandex Games SDK: обязателен для показа рекламы и работы с платформой -->
+<script src="/sdk.js"></script>
+
+</head>
+
+
+<body>
+
+
+
+<!-- =========================
+     АУДИО
+========================= -->
+
+
+<audio id="music" loop>
+
+    <source src="assets/music.mp3" type="audio/mpeg">
+
+</audio>
+
+
+<audio id="clickSound">
+
+    <source src="assets/click.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+
+
+
+
+
+<!-- =========================
+     ИГРА
+========================= -->
+
+
+<div class="game-container">
+
+
+
+
+
+
+
+<!-- =========================
+     ВЕРХНЕЕ МЕНЮ
+========================= -->
+
+
+<header class="top-panel">
+
+
+<h1 id="gameTitle">
+🧠 Brainrot Clicker
+</h1>
+
+
+
+<div class="settings-buttons">
+
+
+<button id="ruBtn">
+🇷🇺
+</button>
+
+
+<button id="enBtn">
+🇬🇧
+</button>
+
+
+
+<button id="musicBtn">
+🎵
+</button>
+
+
+<button id="soundBtn">
+🔊
+</button>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     ИГРОК
+========================= -->
+
+
+<section class="player-info">
+
+
+
+<div class="info-box">
+
+💰
+
+<span id="coins">
+
+0
+
+</span>
+
+
+</div>
+
+
+
+
+<div class="info-box">
+
+
+⭐
+
+<span id="level">
+
+1
+
+</span>
+
+
+</div>
+
+
+
+
+<div class="info-box">
+
+
+👤
+
+<span id="nickname">
+
+Игрок
+
+</span>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     ОПЫТ
+========================= -->
+
+
+<section class="experience">
+
+
+<div id="xpText">
+
+XP: 0 / 100
+
+</div>
+
+
+<div class="xp-bar">
+
+
+<div id="xpFill"></div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     БОСС
+========================= -->
+
+
+<section class="boss-area">
+
+
+
+<h2 id="bossName">
+
+Пиццанини Бананини 🍕🍌
+
+</h2>
+
+
+
+
+<img 
+id="bossImage"
+src="assets/hero1.png"
+>
+
+
+
+
+<div class="hp-bar">
+
+
+<div id="hpFill">
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div id="hpText">
+
+❤️ 500 / 500
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     ДЕЙСТВИЯ
+========================= -->
+
+
+<section class="main-buttons">
+
+
+<button id="bonus">
+
+🎁 Получить бонус
+
+</button>
+
+
+
+<button id="changeName">
+
+👤 Изменить ник
+
+</button>
+
+
+
+<button id="leaders">
+
+🏆 Лидеры
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     СТАТЫ
+========================= -->
+
+
+<section class="powers">
+
+
+
+<div>
+
+👆
+
+<span id="clickLabel">
+
+Клик
+
+</span>
+
+
+:
+
+<b id="clickPower">
+
+1
+
+</b>
+
+
+</div>
+
+
+
+
+
+<div>
+
+⚙️
+
+<span id="autoLabel">
+
+Авто
+
+</span>
+
+
+:
+
+<b id="autoPower">
+
+0
+
+</b>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     МАГАЗИН
+========================= -->
+
+
+<section class="shop">
+
+
+
+<h2 id="shopTitle">
+
+🛒 Магазин
+
+</h2>
+
+
+
+<div class="shop-buttons">
+
+
+<button id="clickShop">
+
+👆 Клики
+
+</button>
+
+
+
+<button id="autoShop">
+
+⚙️ Автоклики
+
+</button>
+
+
+</div>
+
+
+
+
+<div id="shopList">
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     БОНУС ТАЙМЕР
+========================= -->
+
+
+<div id="bonusTimer">
+
+
+🎁 Бонус доступен
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     ОКНО ЛИДЕРОВ
+========================= -->
+
+
+<div id="leaderboardWindow"
+class="hidden">
+
+
+<div class="leaderboard-box">
+
+
+<h2>
+
+🏆 Лидерборд
+
+</h2>
+
+
+
+<div id="leaderboardList">
+
+
+</div>
+
+
+
+<button id="closeLeaderboard">
+
+❌
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script src="language.js"></script>
+
+<script src="yandex-sdk.js"></script>
+
+<script src="script.js"></script>
+
+
+</body>
+
+
+</html>
